@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --background: #2a1a3a;
+  --foreground: #ffffff;
+  --neon-green: #00ff41;
+  --yellow-accent: #ffdd00;
+  --dark-purple: #1a0f2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-green: var(--neon-green);
+  --color-yellow-accent: var(--yellow-accent);
+  --color-dark-purple: var(--dark-purple);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jetbrains-mono), monospace;
+  min-height: 100vh;
+}
+
+/* Custom pixelated font effect */
+.pixelated {
+  font-family: var(--font-jetbrains-mono), monospace;
+  text-shadow: 2px 2px 0px var(--neon-green);
+}
+
+/* Glowing border effect */
+.glow-border {
+  border: 2px solid var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green), inset 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+/* Button hover effects */
+.neon-button {
+  background: var(--yellow-accent);
+  border: 2px solid var(--neon-green);
+  transition: all 0.3s ease;
+}
+
+.neon-button:hover {
+  box-shadow: 0 0 20px var(--neon-green);
+  transform: translateY(-2px);
+}
+
+/* Background texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Custom RainbowKit ConnectButton styling */
+.custom-connect-button [data-testid="connect-button"] {
+  background: transparent !important;
+  border: 2px solid var(--neon-green) !important;
+  color: var(--yellow-accent) !important;
+  font-family: var(--font-jetbrains-mono), monospace !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 12px 24px !important;
+  transition: all 0.3s ease !important;
+}
+
+.custom-connect-button [data-testid="connect-button"]:hover {
+  background: var(--neon-green) !important;
+  color: black !important;
+  box-shadow: 0 0 20px var(--neon-green) !important;
+  transform: translateY(-2px) !important;
+}
+
+.custom-connect-button [data-testid="connect-button"] span {
+  font-family: var(--font-jetbrains-mono), monospace !important;
+  text-shadow: 1px 1px 0px var(--neon-green) !important;
+}
+
+/* RainbowKit modal styling */
+[data-rk] {
+  --rk-fonts-body: var(--font-jetbrains-mono), monospace;
+  --rk-fonts-heading: var(--font-jetbrains-mono), monospace;
+}
+
+/* Custom modal background */
+[data-rk] .rk-modal {
+  background: var(--dark-purple) !important;
+  border: 2px solid var(--neon-green) !important;
+  box-shadow: 0 0 30px var(--neon-green) !important;
+}
+
+/* Custom wallet option styling */
+[data-rk] .rk-wallet-option {
+  background: black !important;
+  border: 1px solid var(--neon-green) !important;
+  border-radius: 8px !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+
+[data-rk] .rk-wallet-option:hover {
+  background: var(--neon-green) !important;
+  color: black !important;
+  box-shadow: 0 0 15px var(--neon-green) !important;
+}
